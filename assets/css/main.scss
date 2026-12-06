@@ -142,20 +142,23 @@ body {
   border-radius: 999px;
 }
 
-/* News list: aligned tabular YYYY.MM column + collapsible toggle */
+/* News list: aligned tabular YYYY.MM left gutter + normal inline wrapping */
 #-news + ul {
   list-style: none;
   padding-inline-start: 0;
 }
 
 #-news + ul li {
-  display: flex;
-  align-items: baseline;
+  position: relative;
+  padding-left: 5.2em;
+  margin-bottom: 0.6em;
 }
 
 #-news + ul li > em:first-child {
-  flex: 0 0 4.6em;
-  margin-right: 0.6em;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4.8em;
   color: #57606a;
   font-style: normal;
   font-weight: 600;
@@ -325,20 +328,23 @@ body {
   color: #57606a;
 }
 
-/* Education list */
+/* Education list: aligned left gutter + normal inline wrapping */
 #-education + ul {
   list-style: none;
   padding-inline-start: 0;
 }
 
 #-education + ul li {
-  display: flex;
-  align-items: baseline;
+  position: relative;
+  padding-left: 5.2em;
+  margin-bottom: 0.55em;
 }
 
 #-education + ul li > em:first-child {
-  flex: 0 0 8.5em;
-  margin-right: 0.6em;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4.8em;
   color: #57606a;
   font-style: normal;
   font-weight: 600;

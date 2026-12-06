@@ -137,5 +137,5 @@ His research focuses on **evolutionary computation**, **hyperspectral image anal
 
 <h1 id="-education"><i class="fas fa-graduation-cap sec-icon"></i>Education</h1>
 
-- *Present*, Ph.D. Candidate, College of Computer Science and Software Engineering, [Shenzhen University (SZU)](https://www.szu.edu.cn/){:target="_blank" rel="noopener noreferrer"}, Shenzhen, China
-- *2021*, B.S., [Hebei University of Engineering](https://www.hebeu.edu.cn/){:target="_blank" rel="noopener noreferrer"}, Handan, China
+- *Present* Ph.D. Candidate, College of Computer Science and Software Engineering, [Shenzhen University (SZU)](https://www.szu.edu.cn/){:target="_blank" rel="noopener noreferrer"}, Shenzhen, China
+- *2021* B.S., [Hebei University of Engineering](https://www.hebeu.edu.cn/){:target="_blank" rel="noopener noreferrer"}, Handan, China
