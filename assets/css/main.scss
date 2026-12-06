@@ -2,42 +2,354 @@
 ---
 
 /*
- * This file controls what is imported from /_sass
- *
- * Note that the files are processed in the order they are imported, so they are partly
-   sorted by the dependencies. Also, the first two lines of the file are required by Jekyll.
+ * Minimal Mistakes / AcadHomepage base imports
  */
 
-@import
-    "vendor/breakpoint/breakpoint",
+@import "vendor/breakpoint/breakpoint";
+@import "variables";
+@import "mixins";
+@import "vendor/susy/susy";
 
-    "themes",
-    "theme/{{ site.site_theme | default: 'default' | append: '_light' }}",
-    "theme/{{ site.site_theme | default: 'default' | append: '_dark' }}",
+@import "reset";
+@import "base";
 
-    "include/mixins",
-    "vendor/susy/susy",
+@import "utilities";
+@import "animations";
+@import "tables";
+@import "buttons";
+@import "notices";
+@import "masthead";
+@import "navigation";
+@import "footer";
+@import "syntax";
+@import "forms";
 
-    "layout/reset",
-    "layout/base",
+@import "page";
+@import "archive";
+@import "sidebar";
 
-    "include/utilities",
-    "layout/tables",
-    "layout/buttons",
-    "layout/notices",
-    "layout/masthead",
-    "layout/navigation",
-    "layout/footer",
-    "syntax",
+@import "vendor/font-awesome/fontawesome";
+@import "vendor/font-awesome/solid";
+@import "vendor/font-awesome/brands";
+@import "vendor/magnific-popup/magnific-popup";
+@import "print";
 
-    "layout/forms",
+/* ==========================================================================
+   Modern Academic Homepage Polish (Inter / Royal-Indigo Accent)
+   ========================================================================== */
 
-    "layout/page",
-    "layout/archive",
-    "layout/sidebar",
-    "layout/json_cv",
+$accent: #3538cd;
 
-    "vendor/font-awesome/fontawesome",
-    "vendor/font-awesome/solid",
-    "vendor/font-awesome/brands"
-;
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  line-height: 1.7;
+  letter-spacing: -0.003em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Offset in-page anchors below sticky masthead */
+.page__content h1,
+.page__content .anchor {
+  scroll-margin-top: 4.5em;
+}
+
+/* Section headers: clean bold title, indigo Font Awesome icon, subtle divider */
+.page__content {
+  h1 {
+    font-size: 1.5em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: 2.1em;
+    margin-bottom: 0.75em;
+    padding-bottom: 0.35em;
+    border-bottom: 1px solid #eaecef;
+  }
+
+  h1 .sec-icon {
+    color: $accent;
+    margin-right: 0.5em;
+    font-size: 0.82em;
+    vertical-align: baseline;
+  }
+
+  p, li {
+    font-size: 1em;
+  }
+
+  li {
+    margin-bottom: 0.5em;
+  }
+
+  a {
+    color: $accent;
+    text-decoration: none;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    &:hover {
+      color: mix(#000, $accent, 22%);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+}
+
+/* Intro paragraph */
+.page__content > p:first-of-type {
+  font-size: 1.04em;
+  color: #2c333a;
+}
+
+/* Sidebar profile card polish */
+.author__name {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 1.35em;
+}
+
+.author__bio {
+  color: #57606a;
+  line-height: 1.55;
+}
+
+.author__avatar img {
+  border-radius: 12px;
+  border: 1px solid #e6e8eb;
+  box-shadow: 0 6px 20px rgba(27, 31, 35, 0.10);
+}
+
+/* Research interest tags */
+.interest-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  list-style: none;
+  padding: 0;
+  margin: 0.8em 0 0.4em;
+}
+
+.interest-list li {
+  margin: 0;
+  padding: 0.22em 0.75em;
+  font-size: 0.88em;
+  font-weight: 500;
+  color: #2c333a;
+  background: #f6f8fa;
+  border: 1px solid #e1e4e8;
+  border-radius: 999px;
+}
+
+/* News list: aligned tabular YYYY.MM column + collapsible toggle */
+#-news + ul {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+#-news + ul li {
+  display: flex;
+  align-items: baseline;
+}
+
+#-news + ul li > em:first-child {
+  flex: 0 0 4.6em;
+  margin-right: 0.6em;
+  color: #57606a;
+  font-style: normal;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#news-toggle {
+  cursor: pointer;
+  display: inline-block;
+  margin-top: 0.5em;
+  padding: 0.4em 1.15em;
+  border: 1px solid #d8dcdf;
+  border-radius: 4px;
+  background: #fff;
+  color: #57606a;
+  font-size: 0.85em;
+  line-height: 1;
+  transition: all 0.15s ease;
+}
+
+#news-toggle:hover {
+  border-color: $accent;
+  color: $accent;
+  background: rgba(53, 56, 205, 0.04);
+}
+
+/* Publications: year headings, venue pills, and subtle Paper/Code buttons */
+.pub-year {
+  font-size: 1.05em;
+  font-weight: 700;
+  color: #1f2328;
+  margin-top: 1.25em;
+  margin-bottom: 0.45em;
+}
+
+.pub-list {
+  margin-top: 0.25em;
+  margin-bottom: 1em;
+}
+
+.page__content li strong.venue {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.78em;
+  letter-spacing: 0.01em;
+  color: $accent;
+  background: rgba(53, 56, 205, 0.08);
+  border: 1px solid rgba(53, 56, 205, 0.18);
+  border-radius: 6px;
+  padding: 0.04em 0.5em;
+  margin-left: 0.2em;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+.page__content a.pub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+  font-size: 0.76em;
+  font-weight: 500;
+  color: #57606a;
+  background: #f6f8fa;
+  border: 1px solid #d8dcdf;
+  border-radius: 6px;
+  padding: 0.04em 0.5em;
+  margin-left: 0.3em;
+  white-space: nowrap;
+  text-decoration: none;
+  vertical-align: baseline;
+}
+
+.page__content a.pub-link:hover {
+  color: $accent;
+  border-color: rgba(53, 56, 205, 0.35);
+  background: rgba(53, 56, 205, 0.06);
+  text-decoration: none;
+}
+
+.pub-footer-note {
+  margin-top: 0.8em;
+  font-size: 0.94em;
+  color: #57606a;
+}
+
+/* Open-Source Projects: responsive 2-column card grid */
+.proj-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9em;
+  margin-top: 0.8em;
+}
+
+@media (min-width: 640px) {
+  .proj-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.proj-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.95em 1.1em;
+  border: 1px solid #e6e8eb;
+  border-radius: 10px;
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.proj-card:hover {
+  border-color: rgba(53, 56, 205, 0.35);
+  box-shadow: 0 4px 14px rgba(27, 31, 35, 0.06);
+  transform: translateY(-1px);
+}
+
+.proj-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  margin-bottom: 0.35em;
+}
+
+.page__content .proj-card__title {
+  font-weight: 700;
+  font-size: 1em;
+  color: #1f2328;
+  text-decoration: none;
+}
+
+.page__content .proj-card__title:hover {
+  color: $accent;
+  text-decoration: none;
+}
+
+.proj-card__meta {
+  display: inline-flex;
+  gap: 0.35em;
+  flex-shrink: 0;
+}
+
+.proj-badge {
+  font-size: 0.72em;
+  font-weight: 600;
+  padding: 0.08em 0.5em;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.proj-badge--venue {
+  color: $accent;
+  background: rgba(53, 56, 205, 0.08);
+  border: 1px solid rgba(53, 56, 205, 0.18);
+}
+
+.proj-badge--lang {
+  color: #57606a;
+  background: #f6f8fa;
+  border: 1px solid #e1e4e8;
+}
+
+.proj-card__desc {
+  margin: 0;
+  font-size: 0.88em;
+  line-height: 1.5;
+  color: #57606a;
+}
+
+/* Education list */
+#-education + ul {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+#-education + ul li {
+  display: flex;
+  align-items: baseline;
+}
+
+#-education + ul li > em:first-child {
+  flex: 0 0 8.5em;
+  margin-right: 0.6em;
+  color: #57606a;
+  font-style: normal;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minimal footer */
+.site-footer-note {
+  margin-top: 3em;
+  padding-top: 1.2em;
+  border-top: 1px solid #eaecef;
+  font-size: 0.82em;
+  color: #7a8288;
+}

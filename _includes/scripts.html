@@ -1,3 +1,52 @@
-<script type="module" src="{{ base_path }}/assets/js/main.min.js"></script>
+<script src="{{ '/assets/js/main.min.js' | relative_url }}"></script>
 
-{% include analytics.html %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // 1. Style trailing **Venue Year** tags in the Publications section as clean pills.
+    var yearRe = /\b(19|20)\d{2}\b/;
+    var pubHeading = document.getElementById('-publications');
+    if (pubHeading) {
+      var node = pubHeading.nextElementSibling;
+      while (node && node.tagName !== 'H1') {
+        if (node.tagName === 'UL') {
+          node.classList.add('pub-list');
+          node.querySelectorAll('li').forEach(function (li) {
+            var strongs = li.querySelectorAll('strong');
+            if (!strongs.length) return;
+            var last = strongs[strongs.length - 1];
+            if (yearRe.test(last.textContent)) {
+              last.classList.add('venue');
+            }
+          });
+        }
+        node = node.nextElementSibling;
+      }
+    }
+
+    // 2. Collapsible News list (shows latest 6 items initially).
+    var VISIBLE = 6;
+    var heading = document.getElementById('-news');
+    var toggle = document.getElementById('news-toggle');
+    if (heading && toggle) {
+      var list = heading.nextElementSibling;
+      if (list && list.tagName === 'UL') {
+        var items = list.children;
+        function setCollapsed(collapsed) {
+          for (var i = VISIBLE; i < items.length; i++) {
+            items[i].style.display = collapsed ? 'none' : '';
+          }
+          toggle.textContent = collapsed ? 'Show more ▾' : 'Show less ▴';
+          toggle.setAttribute('data-collapsed', collapsed ? 'true' : 'false');
+        }
+        if (items.length <= VISIBLE) {
+          toggle.style.display = 'none';
+        } else {
+          setCollapsed(true);
+          toggle.addEventListener('click', function () {
+            setCollapsed(toggle.getAttribute('data-collapsed') !== 'true');
+          });
+        }
+      }
+    }
+  });
+</script>
